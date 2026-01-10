@@ -1,51 +1,29 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8" />
-    <title>Jasper Converter</title>
-    <style>
-        body {
-            background: #020617;
-            color: #e5e7eb;
-            font-family: Arial, sans-serif;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .box {
-            text-align: center;
-        }
-
-        .loader {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #1e293b;
-            border-top: 4px solid #22c55e;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-</head>
-<body>
-
-<div class="box">
-    <h1>🧾 Jasper Converter</h1>
-    <div class="loader"></div>
-    <p id="status">Iniciando aplicação...</p>
-</div>
-
 <script>
-    setTimeout(() => {
-        window.location.href = "/";
-    }, 2000);
-</script>
+    const API_URL = "https://jasper-converter-backend.up.railway.app"; 
+    const statusText = document.getElementById("status");
 
-</body>
-</html>
+    async function wakeUpServer() {
+        try {
+            statusText.innerText = "Conectando ao servidor...";
+            
+            // Tenta pingar o backend
+            const response = await fetch(`${API_URL}/api/converter/health`);
+            
+            if (response.ok) {
+                statusText.innerText = "Conectado! Redirecionando...";
+                setTimeout(() => {
+                    window.location.href = "/index.html"; // Vai para a home
+                }, 500);
+            } else {
+                throw new Error("Servidor respondeu com erro");
+            }
+        } catch (error) {
+            console.log("Servidor dormindo... tentando de novo em 2s");
+            // Se falhar (servidor dormindo), tenta de novo
+            setTimeout(wakeUpServer, 2000);
+        }
+    }
+
+    // Inicia o processo
+    wakeUpServer();
+</script>
