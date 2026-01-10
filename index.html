@@ -2,24 +2,40 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
-    <title>Jasper Converter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperConverter | Jasper to JRXML</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="container">
-    <h1>🧾 Jasper → JRXML</h1>
+<div class="main-container">
+    <div class="glow-effect"></div>
 
-    <input type="file" id="file" accept=".jasper" />
+    <div class="glass-card">
+        <header>
+            <h1 class="cyber-title">JASPER <span class="highlight">///</span> JRXML</h1>
+            <p class="subtitle">Conversor de Relatórios Legados</p>
+        </header>
 
-    <button id="convertBtn">Converter</button>
+        <div class="upload-area" id="drop-zone">
+            <input type="file" id="file" accept=".jasper" hidden />
+            <div class="icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="upload-icon">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1 1.076l.765 6.885a2.25 2.25 0 002.235 2.002h13.5a2.25 2.25 0 002.235-2.002l.765-6.885a2.25 2.25 0 00-.1-1.076L19.238 5.338a2.25 2.25 0 00-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v9M9 6l3-3 3 3" />
+                </svg>
+            </div>
+            <p class="upload-text">Arraste seu arquivo <strong>.jasper</strong> aqui</p>
+            <p class="upload-hint">ou clique para navegar</p>
+        </div>
 
-    <div class="progress-container">
-        <div id="progress"></div>
+        <div class="progress-section hidden" id="progress-section">
+             <div class="progress-bar-container">
+                <div id="progress" class="progress-bar"></div>
+            </div>
+            <p id="status" class="status-text">Aguardando...</p>
+        </div>
     </div>
-
-    <p id="status"></p>
-    <pre id="logs"></pre>
 </div>
 
 <script src="app.js"></script>
