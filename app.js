@@ -4,7 +4,7 @@ const progress = document.getElementById("progress");
 const status = document.getElementById("status");
 
 // 🔒 ADICIONADO HTTPS
-const API_URL = "jasper-converter-production.up.railway.app"; 
+const API_URL = "https://jasper-converter-production.up.railway.app"; 
 
 button.onclick = () => {
     const file = fileInput.files[0];
