@@ -6,7 +6,7 @@ const progressBar = document.getElementById('progress');
 const statusText = document.getElementById('status');
 
 // 🔁 URL do backend (Certifique-se que está correta)
-const API_URL = "https://jasper-converter-production.up.railway.app";
+const API_URL = "https://jasper-converter.onrender.com";
 
 // --- Funcionalidade Drag & Drop ---
 
